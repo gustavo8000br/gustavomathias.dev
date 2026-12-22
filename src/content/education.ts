@@ -5,11 +5,7 @@ export type Education = {
   period: string;
 };
 
-export const education: readonly Education[] = [
-  {
-    institution: "Universidade São Judas Tadeu (USJT)",
-    course: "Ciência da Computação",
-    modality: "EAD",
-    period: "jul. 2025 — jul. 2029",
-  },
-] as const;
+/**
+ * Formação acadêmica exibida no site e no currículo em PDF. Vazia por ora.
+ */
+export const education: readonly Education[] = [];

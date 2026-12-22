@@ -222,10 +222,12 @@ export function createResumePdf(generatedAt: Date): Uint8Array {
   pdf.section("Perfil");
   pdf.paragraph(profile.description);
 
-  pdf.section("Formação");
-  for (const item of education) {
-    pdf.paragraph(item.course, true);
-    pdf.metadata(`${item.institution} · ${item.modality} · ${item.period}`);
+  if (education.length > 0) {
+    pdf.section("Formação");
+    for (const item of education) {
+      pdf.paragraph(item.course, true);
+      pdf.metadata(`${item.institution} · ${item.modality} · ${item.period}`);
+    }
   }
 
   pdf.section("Competências");

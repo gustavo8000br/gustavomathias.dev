@@ -15,6 +15,11 @@ esquema de versionamento descrito em
   sob demanda) para hospedagem na Cloudflare Pages
   ([ADR-0010](./docs/adrs/0010-hospedagem-estatica-na-cloudflare-pages.md)).
 
+### Removed
+
+- Graduação em Ciência da Computação (USJT) da seção Sobre e do currículo em
+  PDF.
+
 ### Added
 
 - Estrutura inicial de Architecture Decision Records (`docs/adrs/`), ADRs 0000–0009.
