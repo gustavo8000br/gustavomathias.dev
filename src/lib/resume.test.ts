@@ -15,7 +15,7 @@ describe("resume PDF", () => {
     expect(document).toContain(profile.name);
     expect(document).toContain("São Paulo");
     expect(document).toContain("aplicações");
-    expect(document).not.toContain("Ciência da Computação");
+    expect(document).not.toContain("Formação");
     expect(document).toContain("Gerado automaticamente");
   });
 });

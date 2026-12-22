@@ -17,8 +17,7 @@ esquema de versionamento descrito em
 
 ### Removed
 
-- Graduação em Ciência da Computação (USJT) da seção Sobre e do currículo em
-  PDF.
+- Formação acadêmica da seção Sobre e do currículo em PDF.
 
 ### Added
 
