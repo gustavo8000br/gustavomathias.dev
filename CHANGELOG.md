@@ -9,8 +9,20 @@ esquema de versionamento descrito em
 
 ## [Unreleased]
 
+### Changed
+
+- Build passa a ser export estático (`output: "export"`, imagens sem otimização
+  sob demanda) para hospedagem num Worker de assets estáticos da Cloudflare, com
+  `wrangler.jsonc`
+  ([ADR-0010](./docs/adrs/0010-hospedagem-estatica-na-cloudflare-pages.md)).
+
+### Removed
+
+- Formação acadêmica da seção Sobre e do currículo em PDF.
+
 ### Added
 
+- Linha na seção Sobre sobre o estudo atual de desenvolvimento com IA.
 - Estrutura inicial de Architecture Decision Records (`docs/adrs/`), ADRs 0000–0009.
 - Design system do projeto (`docs/design-system.md`): tokens, escala tipográfica,
   paleta dark/light, componentes de UI, padrões de movimento, chrome global

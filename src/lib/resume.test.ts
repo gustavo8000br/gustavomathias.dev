@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { education } from "@/content/education";
 import { profile } from "@/content/profile";
 import { createResumePdf } from "@/lib/resume";
 
@@ -16,10 +15,7 @@ describe("resume PDF", () => {
     expect(document).toContain(profile.name);
     expect(document).toContain("São Paulo");
     expect(document).toContain("aplicações");
-    expect(document).toContain(
-      education[0].institution.replace(/[()]/g, "\\$&"),
-    );
-    expect(document).toContain(education[0].course);
+    expect(document).not.toContain("Formação");
     expect(document).toContain("Gerado automaticamente");
   });
 });

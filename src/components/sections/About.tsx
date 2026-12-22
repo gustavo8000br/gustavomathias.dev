@@ -1,5 +1,4 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { education } from "@/content/education";
 
 export function About() {
   return (
@@ -17,9 +16,8 @@ export function About() {
             produto e execução técnica.
           </p>
           <p>
-            Curso {education[0].course} na {education[0].institution}, na
-            modalidade {education[0].modality}, com conclusão prevista para{" "}
-            {education[0].period}.
+            Hoje estudo desenvolvimento com IA no Curso de IA para quem programa
+            de verdade, do Filipe Deschamps.
           </p>
           <p>
             Antes de escolher ferramentas, entendo o contexto, os objetivos e as
