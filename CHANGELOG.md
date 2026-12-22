@@ -9,6 +9,12 @@ esquema de versionamento descrito em
 
 ## [Unreleased]
 
+### Changed
+
+- Build passa a ser export estático (`output: "export"`, imagens sem otimização
+  sob demanda) para hospedagem na Cloudflare Pages
+  ([ADR-0010](./docs/adrs/0010-hospedagem-estatica-na-cloudflare-pages.md)).
+
 ### Added
 
 - Estrutura inicial de Architecture Decision Records (`docs/adrs/`), ADRs 0000–0009.
