@@ -16,6 +16,10 @@ export function About() {
             produto e execução técnica.
           </p>
           <p>
+            Hoje estudo desenvolvimento com IA no Curso de IA para quem programa
+            de verdade, do Filipe Deschamps.
+          </p>
+          <p>
             Antes de escolher ferramentas, entendo o contexto, os objetivos e as
             pessoas que vão usar o produto. A partir disso, organizo decisões
             técnicas e interfaces claras.

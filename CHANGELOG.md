@@ -21,6 +21,7 @@ esquema de versionamento descrito em
 
 ### Added
 
+- Linha na seção Sobre sobre o estudo atual de desenvolvimento com IA.
 - Estrutura inicial de Architecture Decision Records (`docs/adrs/`), ADRs 0000–0009.
 - Design system do projeto (`docs/design-system.md`): tokens, escala tipográfica,
   paleta dark/light, componentes de UI, padrões de movimento, chrome global
