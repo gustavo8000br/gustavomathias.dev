@@ -18,4 +18,4 @@ Formato: contexto → decisão → consequências. Template em
 | [0007](./0007-sanity-cms-para-conteudo.md) | Sanity CMS para o conteúdo editorial (SSG + ISR + webhook) | Aceita |
 | [0008](./0008-postgres-na-vps-via-cloudflare-tunnel.md) | Postgres na VPS acessado via Cloudflare Tunnel | Descontinuada — não implementada |
 | [0009](./0009-originalidade-e-licenciamento.md) | Originalidade do design e licenciamento dual (MIT + NOTICE) | Aceita |
-| [0010](./0010-hospedagem-estatica-na-cloudflare-pages.md) | Hospedagem estática na Cloudflare Pages | Proposta |
+| [0010](./0010-hospedagem-estatica-na-cloudflare-pages.md) | Hospedagem estática na Cloudflare (Workers com assets) | Proposta |

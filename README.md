@@ -29,7 +29,7 @@ atuação freelance desde 2015 (São Paulo, SP).
 | Lint / Format | Biome |
 | Conteúdo | Módulos TypeScript estáticos |
 | Renderização | SSG |
-| Deploy | Cloudflare Pages (export estático) |
+| Deploy | Cloudflare Workers (assets estáticos) |
 
 Detalhes e justificativas: [`docs/adrs/0001`](./docs/adrs/0001-framework-e-runtime.md)
 em diante.

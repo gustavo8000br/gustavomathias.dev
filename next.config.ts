@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 /**
  * Export estático (ver ADR-0010): `next build` gera o site em `out/`, servido
- * como arquivos estáticos pela Cloudflare Pages, sem funções de servidor.
+ * como assets estáticos por um Worker da Cloudflare, sem funções de servidor.
  */
 const nextConfig: NextConfig = {
   poweredByHeader: false,

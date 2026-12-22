@@ -1,0 +1,10 @@
+{
+  // Site estático servido como Worker só de assets (ver ADR-0010).
+  // `npm run build` gera `out/`; o Workers Builds roda `npx wrangler deploy`.
+  "name": "gustavomathias-dev",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

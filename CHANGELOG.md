@@ -12,7 +12,8 @@ esquema de versionamento descrito em
 ### Changed
 
 - Build passa a ser export estático (`output: "export"`, imagens sem otimização
-  sob demanda) para hospedagem na Cloudflare Pages
+  sob demanda) para hospedagem num Worker de assets estáticos da Cloudflare, com
+  `wrangler.jsonc`
   ([ADR-0010](./docs/adrs/0010-hospedagem-estatica-na-cloudflare-pages.md)).
 
 ### Removed

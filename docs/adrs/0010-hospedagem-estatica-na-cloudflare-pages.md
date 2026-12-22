@@ -1,4 +1,4 @@
-# ADR-0010: Hospedagem estática na Cloudflare Pages
+# ADR-0010: Hospedagem estática na Cloudflare (Workers com assets)
 
 - **Status:** Proposta
 - **Data:** 2026-12-22
@@ -18,23 +18,26 @@ só rotas estáticas (`/`, `/_not-found`, `/icon.svg`).
 
 ## Decisão
 
-Vamos publicar o site como **export estático** do Next.js na **Cloudflare
-Pages**, fora do time da Vercel que divide limite com os outros projetos.
+Vamos publicar o site como **export estático** do Next.js num **Worker só de
+assets estáticos da Cloudflare**, com deploy pelo Workers Builds ligado ao
+GitHub, fora do time da Vercel que divide limite com os outros projetos.
 
 - `next.config.ts` passa a usar `output: "export"`; o build gera `out/`.
 - `images.unoptimized: true`, porque a otimização sob demanda do `next/image`
   precisa de servidor. As imagens atuais são locais e pequenas.
-- Pages: build `npm run build`, diretório de saída `out`, variável
-  `NODE_VERSION=24` (alinhada ao `.nvmrc`).
-- Domínios `gustavomathias.dev` e `www.gustavomathias.dev` apontam para o
-  projeto da Pages; os outros registros da zona não mudam.
+- `wrangler.jsonc` declara o Worker `gustavomathias-dev` com
+  `assets.directory: "./out"` e `not_found_handling: "404-page"`, sem script.
+- Workers Builds: build `npm run build`, deploy `npx wrangler deploy`, a cada
+  push em `main`. O Node segue o `.nvmrc`.
+- `gustavomathias.dev` e `www.gustavomathias.dev` viram *custom domains* do
+  Worker; os outros registros da zona não mudam.
 
 ## Consequências
 
 ### Positivas
 
-- Site estático na CDN da Cloudflare, sem cobrança por acesso e sem depender
-  do limite de uso compartilhado da Vercel.
+- Pedidos a assets estáticos de um Worker não são cobrados nem contam como
+  invocação, e o site deixa de depender do limite compartilhado da Vercel.
 - O DNS e a hospedagem ficam no mesmo painel.
 
 ### Negativas / trade-offs
@@ -42,9 +45,9 @@ Pages**, fora do time da Vercel que divide limite com os outros projetos.
 - Sem `next/image` otimizado, route handlers, Server Actions, ISR ou Draft Mode.
 - O plano do [ADR-0007](./0007-sanity-cms-para-conteudo.md) (ISR com
   `/api/revalidate`) não cabe aqui. Quando o Sanity entrar, a revalidação vira
-  **rebuild**: o webhook do Sanity chama um *deploy hook* da Pages. Isso deve
+  **rebuild**: o webhook do Sanity chama um *deploy hook* do Workers Builds. Isso deve
   virar uma nota no ADR-0007 quando for implementado.
-- Os deploys de preview por PR passam a ser os da Pages, não os da Vercel
+- Os deploys de preview por PR passam a ser os do Workers Builds, não os da Vercel
   (afeta o fluxo descrito no [ADR-0005](./0005-esquema-de-versionamento.md)).
 
 ### Neutras / de acompanhamento
@@ -57,5 +60,7 @@ Pages**, fora do time da Vercel que divide limite com os outros projetos.
 - **Esperar a Vercel liberar (~30 dias)** — sem custo, mas o site fica fora e
   pode cair de novo se outro projeto do time estourar o limite.
 - **Vercel Pro** — resolve, mas custa US$ 20/mês sem necessidade técnica.
+- **Cloudflare Pages** — também serviria, mas a Cloudflare hoje direciona
+  sites novos para Workers com assets, e o projeto foi criado assim.
 - **VPS própria** — já paga, mas exige manter servidor web, TLS e deploy, e a
   máquina também roda e-mail e outros projetos.
